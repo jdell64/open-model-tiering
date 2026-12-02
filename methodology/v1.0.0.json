@@ -1,0 +1,44 @@
+{
+  "methodology_version": "1.0.0",
+  "specification_version": "1.0.0",
+  "algorithm": "optimal_1d_kmeans",
+  "tie_breaking": "strict_less_than_left_to_right",
+  "k": 4,
+  "tiers": [
+    {
+      "id": "T1",
+      "name": "Lite",
+      "slug": "lite",
+      "description": "Lower-capability models suitable for simple tasks and delegation"
+    },
+    {
+      "id": "T2",
+      "name": "Core",
+      "slug": "core",
+      "description": "Capable general-purpose models suitable for everyday workloads"
+    },
+    {
+      "id": "T3",
+      "name": "Flagship",
+      "slug": "flagship",
+      "description": "High-capability models suitable for complex professional workloads"
+    },
+    {
+      "id": "T4",
+      "name": "Apex",
+      "slug": "apex",
+      "description": "Frontier models suitable for the most demanding workloads"
+    }
+  ],
+  "unrated": {
+    "id": "Unrated",
+    "name": "Unrated",
+    "slug": "unrated",
+    "description": "Insufficient independent evaluation data for classification"
+  },
+  "cohort_window_days": 365,
+  "min_cohort_size": 24,
+  "boundary_assignment": "half_open_lower_inclusive",
+  "uncertainty_margin_fallback": 1.0,
+  "refresh_schedule_cron": "0 0 1 * *"
+}
