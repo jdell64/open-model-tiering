@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-model-tiering.org/schemas/model-registry.schema.json",
+  "title": "OMT Model Registry",
+  "description": "Schema for Open Model Tiering (OMT) classified model registry and historical snapshots.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "specification_version",
+    "methodology_version",
+    "classification_date",
+    "reference_period",
+    "benchmark_source",
+    "benchmark_version",
+    "source_license",
+    "source_attribution",
+    "cohort_size",
+    "boundaries",
+    "quality_metrics",
+    "models"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "specification_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "methodology_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "classification_date": { "type": "string", "format": "date" },
+    "reference_period": { "type": "string", "minLength": 1 },
+    "benchmark_source": { "type": "string", "minLength": 1 },
+    "benchmark_version": { "type": "string", "minLength": 1 },
+    "source_license": { "type": "string", "minLength": 1 },
+    "source_attribution": { "type": "string", "minLength": 1 },
+    "cohort_size": { "type": "integer", "minimum": 0 },
+    "boundaries": {
+      "type": "object",
+      "required": ["T1_T2", "T2_T3", "T3_T4"],
+      "properties": {
+        "T1_T2": { "type": "number" },
+        "T2_T3": { "type": "number" },
+        "T3_T4": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "quality_metrics": {
+      "type": "object",
+      "required": ["gvf", "silhouette"],
+      "properties": {
+        "gvf": { "type": "number", "minimum": 0, "maximum": 1 },
+        "silhouette": { "type": "number", "minimum": -1, "maximum": 1 }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "provider",
+          "model_name",
+          "model_version",
+          "reasoning_configuration",
+          "tier_id",
+          "tier_name",
+          "benchmark_score",
+          "boundary_uncertain",
+          "benchmark_source",
+          "benchmark_version",
+          "methodology_version",
+          "classification_date",
+          "reference_period",
+          "source_url"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "provider": { "type": "string", "minLength": 1 },
+          "model_name": { "type": "string", "minLength": 1 },
+          "model_version": { "type": "string", "minLength": 1 },
+          "reasoning_configuration": { "type": ["string", "null"] },
+          "tier_id": { "type": "string", "enum": ["T1", "T2", "T3", "T4", "Unrated"] },
+          "tier_name": { "type": "string", "enum": ["Lite", "Core", "Flagship", "Apex", "Unrated"] },
+          "benchmark_score": { "type": ["number", "null"] },
+          "confidence_interval": {
+            "type": ["object", "null"],
+            "required": ["low", "high"],
+            "properties": {
+              "low": { "type": "number" },
+              "high": { "type": "number" }
+            },
+            "additionalProperties": false
+          },
+          "boundary_uncertain": { "type": "boolean" },
+          "benchmark_source": { "type": "string", "minLength": 1 },
+          "benchmark_version": { "type": "string", "minLength": 1 },
+          "methodology_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "classification_date": { "type": "string", "format": "date" },
+          "reference_period": { "type": "string", "minLength": 1 },
+          "release_date": { "type": ["string", "null"] },
+          "accessibility": { "type": ["string", "null"] },
+          "source_url": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "snapshots": [
+    {
+      "date": "2026-12-02",
+      "file": "2026-12-02.json",
+      "methodology_version": "1.0.0",
+      "benchmark_version": "eci-2026-11-20",
+      "boundaries": {
+        "T1_T2": 149.13,
+        "T2_T3": 155.63,
+        "T3_T4": 163.165
+      },
+      "model_count": 264,
+      "tier_counts": {
+        "T1": 184,
+        "T2": 33,
+        "T3": 31,
+        "T4": 16,
+        "Unrated": 0
+      },
+      "tier_changes": []
+    }
+  ]
+}

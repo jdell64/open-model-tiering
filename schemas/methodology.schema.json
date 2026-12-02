@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-model-tiering.org/schemas/methodology.schema.json",
+  "title": "OMT Methodology Configuration",
+  "type": "object",
+  "required": [
+    "methodology_version",
+    "specification_version",
+    "algorithm",
+    "tie_breaking",
+    "k",
+    "tiers",
+    "unrated",
+    "cohort_window_days",
+    "min_cohort_size",
+    "boundary_assignment"
+  ],
+  "properties": {
+    "methodology_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "specification_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "algorithm": { "type": "string", "enum": ["optimal_1d_kmeans"] },
+    "tie_breaking": { "type": "string", "enum": ["strict_less_than_left_to_right"] },
+    "k": { "type": "integer", "const": 4 },
+    "tiers": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "slug", "description"],
+        "properties": {
+          "id": { "type": "string", "enum": ["T1", "T2", "T3", "T4"] },
+          "name": { "type": "string", "enum": ["Lite", "Core", "Flagship", "Apex"] },
+          "slug": { "type": "string", "enum": ["lite", "core", "flagship", "apex"] },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "unrated": {
+      "type": "object",
+      "required": ["id", "name", "slug", "description"]
+    },
+    "cohort_window_days": { "type": "integer", "minimum": 1 },
+    "min_cohort_size": { "type": "integer", "minimum": 4 },
+    "boundary_assignment": { "type": "string", "enum": ["half_open_lower_inclusive"] },
+    "uncertainty_margin_fallback": { "type": "number", "minimum": 0 },
+    "refresh_schedule_cron": { "type": "string" }
+  }
+}
