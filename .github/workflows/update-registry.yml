@@ -1,0 +1,51 @@
+name: Monthly Registry Update
+
+on:
+  schedule:
+    # Recalculate boundaries on the 1st of each month at 00:00 UTC (OMT Spec Section 10.1)
+    - cron: "0 0 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package and dev dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Fetch and classify into staging files
+        run: |
+          omt update --provider epoch_eci --output data/raw_evaluations.staged.json
+          omt classify \
+            --input data/raw_evaluations.staged.json \
+            --output data/models.staged.json \
+            --methodology methodology/v1.0.0.json
+          omt validate --registry data/models.staged.json --schema schemas/model-registry.schema.json
+      - name: Promote validated registry and save immutable snapshot
+        run: |
+          mv data/raw_evaluations.staged.json data/raw_evaluations.json
+          omt classify \
+            --input data/raw_evaluations.json \
+            --output data/models.json \
+            --methodology methodology/v1.0.0.json \
+            --snapshot \
+            --history-dir data/history
+          rm -f data/models.staged.json
+          omt validate
+      - name: Commit updated registry if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw_evaluations.json data/models.json data/history/
+          if git diff --cached --quiet; then
+            echo "No registry changes to commit."
+          else
+            git commit -m "chore(registry): scheduled monthly OMT classification update"
+            git push
+          fi
