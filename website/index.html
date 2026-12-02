@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Model Tiering (OMT) — Standard Specification &amp; Registry</title>
+  <meta name="description" content="An open-source, vendor-neutral standard for classifying AI models into four deterministic capability tiers: T1 Lite, T2 Core, T3 Flagship, T4 Apex." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">OMT</span>
+        <div>
+          <h1 class="brand-title">Open Model Tiering</h1>
+          <p class="brand-sub">Specification v1.0.0 &middot; Vendor-Neutral Capability Standard</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#tiers">Tiers</a>
+        <a href="#registry">Registry</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#history">History</a>
+        <a href="#integrations">Integrations</a>
+        <a href="data/models.json" class="btn-outline" download>Download JSON</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill">Open Standard &middot; Deterministic &middot; Reproducible</span>
+        <h2>Stop hardcoding model names. Route by capability tier.</h2>
+        <p>
+          <strong>Open Model Tiering (OMT)</strong> is an open-source, vendor-neutral classification standard
+          that maps independently evaluated AI models into four stable capability tiers
+          (<code>T1 Lite</code>, <code>T2 Core</code>, <code>T3 Flagship</code>, <code>T4 Apex</code>)
+          using deterministic one-dimensional clustering.
+        </p>
+        <div class="hero-actions">
+          <a href="#registry" class="btn-primary">Browse Official Registry</a>
+          <a href="#methodology" class="btn-secondary">Read Methodology</a>
+        </div>
+      </div>
+      <div class="hero-meta" id="registry-summary">
+        <div class="meta-card">
+          <div class="meta-label">Active Registry</div>
+          <div class="meta-value" id="meta-date">Loading&hellip;</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Benchmark Source</div>
+          <div class="meta-value" id="meta-source">Loading&hellip;</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Cluster Fit (GVF / Sil)</div>
+          <div class="meta-value" id="meta-quality">Loading&hellip;</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Total Models</div>
+          <div class="meta-value" id="meta-count">Loading&hellip;</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiers" class="section">
+      <div class="section-head">
+        <h2>The Four Capability Tiers</h2>
+        <p>Permanent, vendor-neutral terminology. Explanatory descriptions do not act as classification criteria; tiers are computed strictly from published composite scores.</p>
+      </div>
+      <div class="tier-grid" id="tier-cards">
+        <article class="tier-card tier-t1">
+          <div class="tier-head"><span class="tier-id">T1</span><h3>Lite</h3></div>
+          <p class="tier-desc">Lower-capability models suitable for simple tasks and delegation.</p>
+          <div class="tier-range" id="range-T1">Score &lt; &mdash;</div>
+          <div class="tier-count" id="count-T1">&mdash; models</div>
+        </article>
+        <article class="tier-card tier-t2">
+          <div class="tier-head"><span class="tier-id">T2</span><h3>Core</h3></div>
+          <p class="tier-desc">Capable general-purpose models suitable for everyday workloads.</p>
+          <div class="tier-range" id="range-T2">&mdash;</div>
+          <div class="tier-count" id="count-T2">&mdash; models</div>
+        </article>
+        <article class="tier-card tier-t3">
+          <div class="tier-head"><span class="tier-id">T3</span><h3>Flagship</h3></div>
+          <p class="tier-desc">High-capability models suitable for complex professional workloads.</p>
+          <div class="tier-range" id="range-T3">&mdash;</div>
+          <div class="tier-count" id="count-T3">&mdash; models</div>
+        </article>
+        <article class="tier-card tier-t4">
+          <div class="tier-head"><span class="tier-id">T4</span><h3>Apex</h3></div>
+          <p class="tier-desc">Frontier models suitable for the most demanding workloads.</p>
+          <div class="tier-range" id="range-T4">Score &ge; &mdash;</div>
+          <div class="tier-count" id="count-T4">&mdash; models</div>
+        </article>
+      </div>
+      <p class="note-banner">
+        <strong>Unrated Designation:</strong> Models without sufficient independent evaluation evidence are designated
+        <code>Unrated</code> rather than assigned an estimated tier.
+      </p>
+    </section>
+
+    <section id="registry" class="section">
+      <div class="section-head">
+        <h2>Official Model Registry</h2>
+        <p>Evidence-backed classifications generated deterministically from published third-party evaluation data. Asterisk (<code>*</code>) indicates 95% confidence interval straddles a tier boundary.</p>
+      </div>
+      <div class="controls">
+        <input type="search" id="search-input" placeholder="Search model, ID, or provider..." aria-label="Search models" />
+        <select id="tier-filter" aria-label="Filter by tier">
+          <option value="">All Tiers</option>
+          <option value="T4">T4 &mdash; Apex</option>
+          <option value="T3">T3 &mdash; Flagship</option>
+          <option value="T2">T2 &mdash; Core</option>
+          <option value="T1">T1 &mdash; Lite</option>
+          <option value="Unrated">Unrated</option>
+        </select>
+        <select id="provider-filter" aria-label="Filter by provider">
+          <option value="">All Providers</option>
+        </select>
+        <select id="sort-select" aria-label="Sort models">
+          <option value="score_desc">Sort: Score (High &rarr; Low)</option>
+          <option value="score_asc">Sort: Score (Low &rarr; High)</option>
+          <option value="date_desc">Sort: Release Date (Newest)</option>
+          <option value="name_asc">Sort: Name (A &rarr; Z)</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Model</th>
+              <th>Provider</th>
+              <th>Reasoning</th>
+              <th>Score (95% CI)</th>
+              <th>Release Date</th>
+              <th>ID</th>
+            </tr>
+          </thead>
+          <tbody id="registry-tbody">
+            <tr><td colspan="7" class="muted">Loading registry&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="visible-count" class="muted"></span>
+        <div class="downloads">
+          <a href="data/models.json" download>models.json</a>
+          <a href="schemas/model-registry.schema.json" download>model-registry.schema.json</a>
+          <a href="methodology/v1.0.0.json" download>methodology/v1.0.0.json</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology" class="section two-col">
+      <div>
+        <h2>Classification Methodology (v1.0.0)</h2>
+        <ul class="spec-list">
+          <li><strong>Algorithm:</strong> Exact Deterministic 1D Optimal K-Means (Jenks Natural Breaks) via Bellman dynamic programming with <code>k = 4</code> and strict <code>&lt;</code> left-to-right tie-breaking.</li>
+          <li><strong>Active Cohort Window:</strong> Boundaries are fitted on eligible models released within the trailing <strong>365 days</strong> (falling back to all eligible models if fewer than 24 exist), preventing obsolete 2023 models from distorting modern tiers.</li>
+          <li><strong>Boundary Assignment:</strong> Half-open intervals (<code>score &ge; boundary</code> promotes to the higher tier).</li>
+          <li><strong>Boundary Uncertainty:</strong> Models whose 95% confidence interval straddles a tier boundary are flagged <code>boundary_uncertain: true</code> without altering deterministic assignment.</li>
+          <li><strong>Refresh Cadence:</strong> Monthly recalculation on the 1st of each month (UTC); historical snapshots are immutable.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Benchmark Attribution &amp; Spec History</h2>
+        <div class="card-box">
+          <h3>Primary Public Data Source</h3>
+          <p id="attribution-text">Loading attribution&hellip;</p>
+          <p class="muted">License: <span id="license-text">&mdash;</span>. OMT preserves the distinction between third-party evaluation scores and OMT tier classifications.</p>
+          <p class="muted">Pluggable architecture also supports <strong>Artificial Analysis Intelligence Index</strong> via authorized API key.</p>
+        </div>
+        <div class="card-box">
+          <h3>Specification Version History</h3>
+          <ul class="spec-list">
+            <li><strong>v1.0.0 (2026-12-02):</strong> Initial Open Model Tiering specification, 1D Optimal K-Means with 365-day active cohort window, <code>Unrated</code> designation, and JSON Schema v1.0.0.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="section">
+      <div class="section-head">
+        <h2>Historical Snapshots &amp; Tier Changes</h2>
+        <p>Immutable monthly snapshots preserved in <code>data/history/</code>. Existing snapshots are never silently overwritten.</p>
+      </div>
+      <div id="history-container" class="card-box">Loading history&hellip;</div>
+    </section>
+
+    <section id="integrations" class="section">
+      <div class="section-head">
+        <h2>Integration Examples</h2>
+        <p><span class="badge-illustrative">Illustrative Examples</span> — The configuration snippets below demonstrate how applications consume OMT tiers; they are not model classifications.</p>
+      </div>
+      <div class="two-col">
+        <div class="card-box">
+          <h3>Agent Orchestration Policy</h3>
+          <pre><code>{
+  "orchestrator": "apex",
+  "developer": "flagship",
+  "reviewer": "core",
+  "summarizer": "lite"
+}</code></pre>
+        </div>
+        <div class="card-box">
+          <h3>Python Registry Lookup</h3>
+          <pre><code>import json, urllib.request
+
+reg = json.loads(urllib.request.urlopen(
+    "https://jdell64.github.io/open-model-tiering/data/models.json"
+).read())
+apex = [m["id"] for m in reg["models"] if m["tier_id"] == "T4"]</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Open Model Tiering (OMT) &middot; Code: MIT &middot; Specification: CC BY 4.0</span>
+      <span><a href="https://github.com/jdell64/open-model-tiering">GitHub Repository</a></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
