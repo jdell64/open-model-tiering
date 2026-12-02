@@ -25,7 +25,7 @@ jobs:
           omt classify \
             --input data/raw_evaluations.staged.json \
             --output data/models.staged.json \
-            --methodology methodology/v1.0.0.json
+            --methodology methodology/v0.1.0.json
           omt validate --registry data/models.staged.json --schema schemas/model-registry.schema.json
       - name: Promote validated registry and save immutable snapshot
         run: |
@@ -33,7 +33,7 @@ jobs:
           omt classify \
             --input data/raw_evaluations.json \
             --output data/models.json \
-            --methodology methodology/v1.0.0.json \
+            --methodology methodology/v0.1.0.json \
             --snapshot \
             --history-dir data/history
           rm -f data/models.staged.json

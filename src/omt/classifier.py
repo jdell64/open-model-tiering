@@ -14,7 +14,7 @@ from omt.models import (
     RegistryDocument,
 )
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "0.1.0"
 
 
 def optimal_1d_kmeans(sorted_values: Sequence[float], k: int = 4) -> tuple[list[list[float]], list[float], float]:

@@ -1,7 +1,7 @@
 # Open Model Tiering (OMT) Specification
 
-- **Specification Version:** `1.0.0`
-- **Status:** Draft Standard
+- **Specification Version:** `0.1.0`
+- **Status:** Provisional Open Standard (pending methodology validation and community feedback)
 - **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ---
@@ -62,9 +62,9 @@ A qualifying benchmark provider MUST:
 
 ---
 
-## 6. Deterministic Classification Algorithm (`OMT v1.0.0`)
+## 6. Deterministic Classification Algorithm (`OMT v0.1.0`)
 
-Two independent implementations given the exact same input dataset and `methodology/v1.0.0.json` configuration MUST produce **byte-identical tier assignments and boundaries**.
+Two independent implementations given the exact same input dataset and `methodology/v0.1.0.json` configuration MUST produce **byte-identical tier assignments and boundaries**.
 
 ### 6.1 Active Cohort Selection (Boundary Fitting Pool)
 

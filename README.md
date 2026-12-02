@@ -1,6 +1,6 @@
 # Open Model Tiering (OMT)
 
-**Open Model Tiering (OMT)** is an open-source, vendor-neutral standard for classifying AI models into four universally recognizable capability tiers using deterministic, independently reproducible clustering over published evaluation data.
+**Open Model Tiering (OMT)** is a **provisional open standard** (`v0.1.0`) for classifying AI models into four universally recognizable capability tiers using deterministic, independently reproducible clustering over published evaluation data. Its methodology and specification are provisional pending broader empirical validation and community feedback.
 
 ## The Four Tiers
 
@@ -45,21 +45,23 @@ omt list --tier apex
 omt show anthropic/claude-fable-5-2
 ```
 
-### Using Artificial Analysis (Optional)
+The default automated pipeline uses **Epoch AI's Epoch Capabilities Index (ECI)** under CC BY 4.0 and runs on GitHub Actions + GitHub Pages with **zero paid services, zero API keys, and zero recurring infrastructure or data acquisition costs**.
 
-OMT includes a pluggable `ArtificialAnalysisProvider` (`--provider artificial_analysis`) for users with an `ARTIFICIAL_ANALYSIS_API_KEY`. Note that public redistribution of Artificial Analysis data requires an authorized commercial license under their Data Platform Terms.
+### Optional Provider: Artificial Analysis
+
+OMT also includes a pluggable `ArtificialAnalysisProvider` (`--provider artificial_analysis`) for users or organizations with an `ARTIFICIAL_ANALYSIS_API_KEY`. Public redistribution of Artificial Analysis data is subject to their Data Platform Terms; it is an optional adapter and is not required for OMT's default open pipeline.
 
 ## Repository Structure
 
 ```text
 open-model-tiering/
 ├── README.md
-├── SPECIFICATION.md        # Formal OMT v1.0.0 standard (CC BY 4.0)
+├── SPECIFICATION.md        # Provisional OMT v0.1.0 standard (CC BY 4.0)
 ├── GOVERNANCE.md           # Neutral governance & RFC amendment process
 ├── CONTRIBUTING.md
 ├── LICENSE                 # MIT (code) + CC BY 4.0 notice (spec)
 ├── IMPLEMENTATION_PLAN.md
-├── methodology/            # Machine-readable methodology configs (v1.0.0.json)
+├── methodology/            # Machine-readable methodology configs (v0.1.0.json)
 ├── schemas/                # JSON Schema definitions
 ├── research/               # Phase 1 provider research & empirical backtest
 ├── data/

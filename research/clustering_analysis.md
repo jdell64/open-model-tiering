@@ -77,7 +77,7 @@ To prevent obsolete 2023–2024 models from distorting current capability bounda
 
 ---
 
-## 7. Recommended Methodology (`OMT v1.0.0`)
+## 7. Recommended Methodology (Provisional `OMT v0.1.0`)
 
 1. **Algorithm:** Exact Deterministic 1D Optimal K-Means (Jenks Natural Breaks) via Bellman Dynamic Programming with `k = 4` and strict `<` left-to-right tie-breaking.
 2. **Cohort Window:** Fit tier boundaries on eligible models released within a **trailing 365-day active cohort window** (falling back to the full eligible set only if fewer than `min_cohort_size = 24` models exist in the window), then classify all eligible models against those boundaries.

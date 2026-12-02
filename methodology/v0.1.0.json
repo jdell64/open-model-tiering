@@ -1,6 +1,6 @@
 {
-  "methodology_version": "1.0.0",
-  "specification_version": "1.0.0",
+  "methodology_version": "0.1.0",
+  "specification_version": "0.1.0",
   "algorithm": "optimal_1d_kmeans",
   "tie_breaking": "strict_less_than_left_to_right",
   "k": 4,

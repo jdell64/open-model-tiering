@@ -22,7 +22,7 @@ from omt.registry import (
 DEFAULT_RAW_PATH = Path("data/raw_evaluations.json")
 DEFAULT_REGISTRY_PATH = Path("data/models.json")
 DEFAULT_HISTORY_DIR = Path("data/history")
-DEFAULT_METHODOLOGY_PATH = Path("methodology/v1.0.0.json")
+DEFAULT_METHODOLOGY_PATH = Path("methodology/v0.1.0.json")
 DEFAULT_SCHEMA_PATH = Path("schemas/model-registry.schema.json")
 
 

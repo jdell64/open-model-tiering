@@ -11,7 +11,7 @@ from omt.cli import main as cli_main
 from omt.providers.epoch_eci import EpochECIProvider
 from omt.registry import save_raw_snapshot
 
-METHODOLOGY_PATH = Path(__file__).resolve().parent.parent / "methodology" / "v1.0.0.json"
+METHODOLOGY_PATH = Path(__file__).resolve().parent.parent / "methodology" / "v0.1.0.json"
 SCHEMA_PATH = Path(__file__).resolve().parent.parent / "schemas" / "model-registry.schema.json"
 
 
@@ -103,3 +103,27 @@ def test_end_to_end_cli_and_immutable_snapshots(tmp_path: Path, capsys: pytest.C
                 str(hist_dir),
             ]
         )
+
+
+def test_historical_snapshot_reproducibility() -> None:
+    """Re-running classification on the published raw snapshot must reproduce data/models.json identically."""
+    repo_root = Path(__file__).resolve().parent.parent
+    raw_path = repo_root / "data" / "raw_evaluations.json"
+    reg_path = repo_root / "data" / "models.json"
+    if not raw_path.exists() or not reg_path.exists():
+        pytest.skip("Published registry artifacts not present")
+
+    from omt.classifier import classify_evaluations
+    from omt.models import MethodologyConfig
+    from omt.registry import load_raw_snapshot, load_registry
+
+    published = load_registry(reg_path)
+    snap = load_raw_snapshot(raw_path)
+    methodology = MethodologyConfig.from_file(METHODOLOGY_PATH)
+    recomputed = classify_evaluations(
+        snap,
+        methodology,
+        reference_date=published["classification_date"],
+    ).to_dict()
+
+    assert recomputed == published

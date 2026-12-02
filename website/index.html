@@ -14,7 +14,7 @@
         <span class="brand-badge">OMT</span>
         <div>
           <h1 class="brand-title">Open Model Tiering</h1>
-          <p class="brand-sub">Specification v1.0.0 &middot; Vendor-Neutral Capability Standard</p>
+          <p class="brand-sub">Provisional Standard v0.1.0 &middot; Vendor-Neutral Capability Tiers</p>
         </div>
       </div>
       <nav class="nav-links" aria-label="Primary">
@@ -31,7 +31,7 @@
   <main class="container">
     <section class="hero">
       <div class="hero-copy">
-        <span class="pill">Open Standard &middot; Deterministic &middot; Reproducible</span>
+        <span class="pill">Provisional Open Standard v0.1.0 &middot; Deterministic &middot; Reproducible</span>
         <h2>Stop hardcoding model names. Route by capability tier.</h2>
         <p>
           <strong>Open Model Tiering (OMT)</strong> is an open-source, vendor-neutral classification standard
@@ -149,14 +149,14 @@
         <div class="downloads">
           <a href="data/models.json" download>models.json</a>
           <a href="schemas/model-registry.schema.json" download>model-registry.schema.json</a>
-          <a href="methodology/v1.0.0.json" download>methodology/v1.0.0.json</a>
+          <a href="methodology/v0.1.0.json" download>methodology/v0.1.0.json</a>
         </div>
       </div>
     </section>
 
     <section id="methodology" class="section two-col">
       <div>
-        <h2>Classification Methodology (v1.0.0)</h2>
+        <h2>Classification Methodology (v0.1.0)</h2>
         <ul class="spec-list">
           <li><strong>Algorithm:</strong> Exact Deterministic 1D Optimal K-Means (Jenks Natural Breaks) via Bellman dynamic programming with <code>k = 4</code> and strict <code>&lt;</code> left-to-right tie-breaking.</li>
           <li><strong>Active Cohort Window:</strong> Boundaries are fitted on eligible models released within the trailing <strong>365 days</strong> (falling back to all eligible models if fewer than 24 exist), preventing obsolete 2023 models from distorting modern tiers.</li>
@@ -176,7 +176,7 @@
         <div class="card-box">
           <h3>Specification Version History</h3>
           <ul class="spec-list">
-            <li><strong>v1.0.0 (2026-12-02):</strong> Initial Open Model Tiering specification, 1D Optimal K-Means with 365-day active cohort window, <code>Unrated</code> designation, and JSON Schema v1.0.0.</li>
+            <li><strong>v0.1.0 (2026-12-02):</strong> Initial provisional Open Model Tiering specification, 1D Optimal K-Means with 365-day active cohort window, <code>Unrated</code> designation, and JSON Schema v0.1.0.</li>
           </ul>
         </div>
       </div>

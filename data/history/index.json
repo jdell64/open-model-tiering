@@ -3,7 +3,7 @@
     {
       "date": "2026-12-02",
       "file": "2026-12-02.json",
-      "methodology_version": "1.0.0",
+      "methodology_version": "0.1.0",
       "benchmark_version": "eci-2026-11-20",
       "boundaries": {
         "T1_T2": 149.13,

@@ -20,9 +20,9 @@ Identify one or more independently maintained, vendor-neutral composite intellig
 - **API & Access:**
   - Endpoint: `https://artificialanalysis.ai/api/v2/language/models` (authenticated via `x-api-key` header).
   - Free tier: 100 requests/day (up to 200/day when signed in); exposes headline indices, median performance, and pricing. Historical series and percentiles require Pro/Commercial tiers.
-- **Licensing & Redistribution Blocker:**
-  - Free API terms require mandatory attribution (`https://artificialanalysis.ai/`) and **restrict usage to internal/non-redistributive use**. Publicly redistributing Artificial Analysis scores in an open-source GitHub registry (`data/models.json`) requires a **Commercial license/tier** or explicit written permission.
-- **Assessment:** Excellent methodological fit (composite score, reasoning-configuration granularity, versioned index), **but cannot be used as the default unauthenticated CI/CD public registry source without an API key and redistribution rights.** Must be supported via a first-class pluggable provider (`ArtificialAnalysisProvider`) for organizations or deployments with an authorized key.
+- **Licensing & Redistribution Considerations:**
+  - Free API terms require mandatory attribution (`https://artificialanalysis.ai/`) and restrict usage to internal/non-redistributive use. Publicly redistributing Artificial Analysis scores requires a commercial license/tier or explicit written permission.
+- **Assessment:** Strong methodological fit (composite score, reasoning-configuration granularity, versioned index), **but unsuitable as the default zero-cost public registry source.** Retained as an **optional** pluggable provider (`ArtificialAnalysisProvider`) for users or organizations with their own API key; commercial API access is **not** a requirement or blocker for OMT.
 
 ### 2.2 Epoch AI — Epoch Capabilities Index (ECI)
 
@@ -56,5 +56,5 @@ Identify one or more independently maintained, vendor-neutral composite intellig
 ## 3. Recommendation
 
 1. **Dual-Provider Pluggable Architecture:** Design OMT around a provider-agnostic `BenchmarkProvider` interface.
-2. **Default Public Registry Source (OMT v1.0):** Use **Epoch Capabilities Index (ECI)** (`EpochECIProvider`) for the public, automated OMT registry because it is CC BY 4.0 licensed, requires no credentials, provides 95% confidence intervals for boundary uncertainty analysis, and spans 264+ proprietary and open-weight models.
-3. **First-Class Enterprise/Opt-In Source:** Ship `ArtificialAnalysisProvider` supporting `ARTIFICIAL_ANALYSIS_API_KEY` so users with an Artificial Analysis Commercial/Pro/Internal key can run OMT directly against the Artificial Analysis Intelligence Index (including reasoning-effort configurations).
+2. **Primary Official Public Registry Source (Provisional OMT v0.1.0):** Use **Epoch Capabilities Index (ECI)** (`EpochECIProvider`) for the public, automated OMT registry because it is CC BY 4.0 licensed, requires no credentials or paid services, provides 95% confidence intervals for boundary uncertainty analysis, and spans 264+ proprietary and open-weight models.
+3. **Optional Provider:** Ship `ArtificialAnalysisProvider` supporting `ARTIFICIAL_ANALYSIS_API_KEY` as an optional adapter for users who wish to classify against the Artificial Analysis Intelligence Index locally or internally.

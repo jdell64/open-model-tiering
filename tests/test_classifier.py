@@ -8,7 +8,7 @@ from pathlib import Path
 from omt.classifier import classify_evaluations, optimal_1d_kmeans
 from omt.models import MethodologyConfig, RawEvaluationSnapshot, RawModelEvaluation
 
-METHODOLOGY_PATH = Path(__file__).resolve().parent.parent / "methodology" / "v1.0.0.json"
+METHODOLOGY_PATH = Path(__file__).resolve().parent.parent / "methodology" / "v0.1.0.json"
 
 
 def _brute_force_1d_wcss(values: list[float], k: int) -> float:
